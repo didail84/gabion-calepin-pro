@@ -2,7 +2,7 @@
    Unités internes : géométrie en cm, efforts en kN/ml, contraintes en kPa. */
 (function (root) {
 'use strict';
-const VERSION = '2.4.0';
+const VERSION = '2.4.1';
 const RAD = Math.PI / 180;
 const r1 = x => Math.round(x * 10) / 10, r2 = x => Math.round(x * 100) / 100, r3 = x => Math.round(x * 1000) / 1000;
 const uid = () => Math.random().toString(36).slice(2, 10);
@@ -762,7 +762,7 @@ function prixCage(cat, prod, f) {
 function chiffrage(o, cat, ratios, Q) {
   const prod = produit(cat, o.produitId), prodR = produit(cat, (o.reno && o.reno.produitId) || 'reno68-22');
   const A = cat.accessoires, M = cat.materiaux, lignes = [];
-  const add = (lot, des, qte, unite, pu, art) => { if (qte > 0.0001) lignes.push({ lot, des, qte: r2(qte), unite, pu: r2(pu), total: r2(qte * pu), art: art || null }); };
+  const add = (lot, des, qte, unite, pu, art) => { if (qte > 0.0001) lignes.push({ lot, des, qte: r2(qte), unite, pu: r2(pu), total: r2(r2(qte) * r2(pu)), art: art || null }); }; // total = quantité affichée × prix affiché (au centime)
   if (o.famille === 'es') {
     Object.entries(Q.panneaux).forEach(([k, n]) => { const [a, b] = k.split(' cm')[0].split(' × ').map(Number); add('Fournitures gabions', `Panneau ${k} — ${prod.nom}`, n, 'u', a * b / 1e4 * prod.prixM2, 'panneau'); });
   } else {

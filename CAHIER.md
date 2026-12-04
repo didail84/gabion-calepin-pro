@@ -4,7 +4,7 @@ Suite **Chantier**. Dépôt : `didail84/gabion-calepin-pro`.
 
 ## État au 4 décembre 2026
 
-- Version : **2.4.0** (2.3.1 = version livrée par Didier, premier envoi).
+- Version : **2.4.1** (2.3.1 = version livrée par Didier, premier envoi).
 - Ce que fait le logiciel : Calepinage des gabions souples, électrosoudés et matelas Reno (soutènement, clôture), grilles, agrafes, tirants, géotechnique.
 - Technique : Electron 33.4.11 ; moteur 3D dans src3d/ (assemblé dans app/vendor/g3d.js) ; kit d’installation dans kit/ ; relais.json pour Relais.
 
@@ -15,6 +15,7 @@ Suite **Chantier**. Dépôt : `didail84/gabion-calepin-pro`.
 
 ## Historique
 
+- 2026-12-04 — **2.4.1** : banc d'essai des calculs `tests/banc-calculs.js` (52 cas : poussée Rankine/Coulomb à la main, double calcul des volumes, pierre et chiffrage, mur type vérifié à la main, sens de variation) ; correction : le total d'une ligne de chiffrage est maintenant la quantité affichée × le prix affiché (écart de quelques centimes sur la grave d'assise).
 - 2026-12-04 — **2.4.0** : socle 2.0 (barre d’état, base commune, assistant, profils, verrouillage, Réglages communs, plantages ; Gabion garde sa palette Ctrl+K, son Ctrl+Z, ses sauvegardes et son thème), banc d’essai `npm test`, installateurs fabriqués par GitHub (electron-builder).
 
 - 2026-12-04 : première mise en ligne du code sur GitHub.

@@ -11,7 +11,7 @@
   'use strict';
   var S = window.Socle;
   if (!S) return;
-  S.init({logiciel: "Gabion Calepin Pro", version: "2.4.0", suite: 'chantier', cles: ["gabion-calepin-pro-v1"], depot: 'didail84/gabion-calepin-pro',
+  S.init({logiciel: "Gabion Calepin Pro", version: "2.4.1", suite: 'chantier', cles: ["gabion-calepin-pro-v1"], depot: 'didail84/gabion-calepin-pro',
     recharger: function () { location.reload(); }});
   var RETIRER = ["Ctrl+Z", "Ctrl+Maj+Z", "Ctrl+Maj+D", "Ctrl+K"]; /* Gabion a sa propre palette Ctrl+K */
   S.raccourcis = S.raccourcis.filter(function (r) { return RETIRER.indexOf(r.combo) < 0; });

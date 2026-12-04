@@ -1,7 +1,7 @@
 {
   "name": "gabion-calepin-pro",
   "productName": "Gabion Calepin Pro",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "description": "Calepinage, quantitatif, stabilité et chiffrage des ouvrages en gabions (souples, électrosoudés, matelas Reno)",
   "main": "main.js",
   "author": "Didier Beltran",
@@ -14,7 +14,7 @@
     "start": "electron .",
     "mac": "electron-builder --mac dir",
     "win": "electron-builder --win dir",
-    "test": "node tests/banc-socle.js && electron . --banc-essai --no-sandbox",
+    "test": "node tests/banc-socle.js && node tests/banc-calculs.js && electron . --banc-essai --no-sandbox",
     "dist": "electron-builder --publish never",
     "dist:win": "electron-builder --win --publish never",
     "dist:mac": "electron-builder --mac --publish never",
