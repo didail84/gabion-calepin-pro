@@ -1,27 +1,94 @@
 {
   "name": "gabion-calepin-pro",
   "productName": "Gabion Calepin Pro",
-  "version": "2.3.1",
+  "version": "2.4.0",
   "description": "Calepinage, quantitatif, stabilité et chiffrage des ouvrages en gabions (souples, électrosoudés, matelas Reno)",
   "main": "main.js",
   "author": "Didier Beltran",
   "license": "UNLICENSED",
-  "repository": "github:didail84/gabion-calepin-pro",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/didail84/gabion-calepin-pro.git"
+  },
   "scripts": {
     "start": "electron .",
     "mac": "electron-builder --mac dir",
-    "win": "electron-builder --win dir"
+    "win": "electron-builder --win dir",
+    "test": "node tests/banc-socle.js && electron . --banc-essai --no-sandbox",
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
   },
   "devDependencies": {
     "electron": "33.4.11",
-    "electron-builder": "24.13.3"
+    "electron-builder": "26.17.0"
   },
   "build": {
     "appId": "fr.didail84.gabioncalepinpro",
     "productName": "Gabion Calepin Pro",
-    "directories": { "output": "dist", "buildResources": "build" },
-    "files": ["main.js", "preload.js", "app/**/*", "build/icon.png", "package.json"],
-    "mac": { "category": "public.app-category.productivity", "icon": "build/icon.png", "identity": null, "target": ["dir"] },
-    "win": { "icon": "build/icon.png", "target": ["dir"] }
+    "artifactName": "GabionCalepinPro-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "main.js",
+      "preload.js",
+      "socle-main.js",
+      "package.json",
+      "app/**",
+      "build/**",
+      "relais.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "identity": "-",
+      "minimumSystemVersion": "12.0",
+      "icon": "build/icon.png"
+    },
+    "dmg": {
+      "title": "Gabion Calepin Pro ${version}"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Gabion Calepin Pro",
+      "installerLanguages": [
+        "fr_FR"
+      ],
+      "language": "1036"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Office",
+      "icon": "build/icon.png"
+    },
+    "publish": null
   }
 }

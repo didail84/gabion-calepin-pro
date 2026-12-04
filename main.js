@@ -1,7 +1,10 @@
 // Gabion Calepin Pro — application de bureau (Electron)
-const { app, BrowserWindow, ipcMain, shell, Menu, dialog, net } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, Menu, dialog, net, Notification } = require('electron');
 const { execFile } = require('child_process');
 const path = require('path');
+/* Banc d'essai (npm test) : données dans un dossier temporaire vide */
+const BANC = process.argv.includes('--banc-essai');
+if (BANC) app.setPath('userData', path.join(require('os').tmpdir(), 'gabion-calepin-pro-banc-' + process.pid));
 const fs = require('fs');
 
 // Réglages de démarrage (fichier config.json à côté des données)
@@ -84,6 +87,7 @@ function createWindow() {
     icon: path.join(__dirname, 'build', 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, spellcheck: false }
   });
+  if (BANC) require('./tests/demarrage.js')(win, app);
   win.loadFile(path.join(__dirname, 'app', 'index.html'));
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file://')) { e.preventDefault(); if (/^https:\/\//.test(url)) shell.openExternal(url); } });
@@ -98,6 +102,7 @@ const menu = [
 ];
 
 app.whenReady().then(() => {
+  require('./socle-main.js').installer({ app, ipcMain, shell, dialog, Notification, PKG: require('./package.json'), fenetre: () => BrowserWindow.getAllWindows()[0] });
   Menu.setApplicationMenu(Menu.buildFromTemplate(menu));
   createWindow();
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });

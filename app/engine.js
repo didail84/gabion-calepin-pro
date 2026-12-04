@@ -2,7 +2,7 @@
    Unités internes : géométrie en cm, efforts en kN/ml, contraintes en kPa. */
 (function (root) {
 'use strict';
-const VERSION = '2.3.1';
+const VERSION = '2.4.0';
 const RAD = Math.PI / 180;
 const r1 = x => Math.round(x * 10) / 10, r2 = x => Math.round(x * 100) / 100, r3 = x => Math.round(x * 1000) / 1000;
 const uid = () => Math.random().toString(36).slice(2, 10);
