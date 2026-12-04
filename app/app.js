@@ -901,7 +901,7 @@ document.addEventListener('pointerup', e => {
 function afterRender() { monter3D(); if ($('#vimg')) drawAnnot(); if ($('#mtimg') || $('#avapR')) setupMontage(); const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight; const q = $('#setQ'); if (q && S.cur.setQFocus) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); S.cur.setQFocus = false; } }
 /* ---------------------------------------------------------------- MISES À JOUR (GitHub / Relais) */
 const DEPOT = 'didail84/gabion-calepin-pro';
-const cmpV = (a, b) => { const p = s => String(s).replace(/^v/, '').split('.').map(Number); const x = p(a), y = p(b); for (let i = 0; i < 3; i++) { if ((x[i] || 0) > (y[i] || 0)) return 1; if ((x[i] || 0) < (y[i] || 0)) return -1; } return 0; };
+const cmpV = (a, b) => { const p = s => String(s).replace(/^v/i, '').split('.').map(Number); const x = p(a), y = p(b); for (let i = 0; i < 3; i++) { if ((x[i] || 0) > (y[i] || 0)) return 1; if ((x[i] || 0) < (y[i] || 0)) return -1; } return 0; };
 let majInfo = '';
 async function checkUpdate(manual) {
   if (MODE !== 'bureau') return;
