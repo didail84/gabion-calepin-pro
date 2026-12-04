@@ -1,0 +1,68 @@
+GABION CALEPIN PRO 2.3.1 — LISEZ-MOI
+=====================================
+
+Calepinage, quantitatif (cages, grilles, agrafes, tirants, pierre), stabilité,
+devis et bon de commande des ouvrages en gabions souples, électrosoudés et matelas Reno.
+Nouveau en 2.0 : page d'accueil, suivi de pose avec étiquettes QR et photos, mode chantier,
+vue 3D, import de plan (image ou DXF), variantes, murs renforcés par géogrilles,
+import des tarifs Excel, recherche Ctrl K, sauvegarde sur le NAS.
+Nouveau en 2.1 : Visite de site — photos avant travaux (GPS, boussole), mesures sur photo,
+profil du terrain IGN, risques Géorisques, géologie BRGM, orientation et ensoleillement,
+analyse IA, ouvrage proposé automatiquement, photomontage avant/après, étude préliminaire PDF.
+Nouveau en 2.2 : calculs « bureau d'études » — sols en plusieurs couches, terrain brisé,
+surcharges en bandes, nappe amont/aval, butée, Eurocode 7 (approches 1, 2, 3, EQU, séisme, ELS),
+joints avec résistance du grillage, Bishop + Spencer, tassements, semelle béton, phases de pose,
+durabilité, optimisation de la section, note de calcul PDF, dossier BE (DXF + Excel).
+Nouveau en 2.3.1 : protection de berge — le matelas Reno est posé sous le mur (emprise + tablier),
+les gabions du 1er rang sont posés et agrafés sur son couvercle (agrafes de liaison comptées).
+Nouveau en 2.3 : vue 3D réaliste (Calepinage > 3D) — pierres et grillage modélisés, ciel, soleil
+et ombres selon l'orientation, eau, décor (personnages, arbres, animaux, véhicules, maison)
+modifiable à la souris, coupe, mesure, rendu photo HD jusqu'à 4K, export 3D (glTF/GLB).
+Mac 2011 : la 3D passe par le processeur (qualité « Économe » choisie automatiquement) ;
+Réglages > Vue 3D permet d'essayer la carte graphique (redémarrage nécessaire).
+Nouveau en 2.3.1 : heure de la journée dans la 3D (aube, lever, matin, midi, après-midi, coucher,
+crépuscule, nuit avec lune et étoiles), éclairage de nuit du mur par spots, défilement de la journée
+et planche d'images du lever à la nuit.
+Photos d'iPhone : régler Appareil photo > Formats > « Le plus compatible » (JPEG) et laisser
+la localisation activée pour l'appareil photo.
+
+INSTALLER
+---------
+1. Décompresse tout le fichier zip (garde le dossier « source » à côté des scripts).
+2. Mac : double-clic sur Installer_Mac.command
+   (si macOS refuse : clic droit > Ouvrir > Ouvrir).
+   Windows : double-clic sur Installer_Windows.bat
+   (si Windows protège le PC : Informations complémentaires > Exécuter quand même).
+3. Attends la fin (5 à 10 minutes la première fois). L'application s'ouvre toute seule.
+   Mac : dossier Applications. Windows : raccourci sur le Bureau.
+Il faut Internet pendant l'installation. Ensuite le logiciel marche hors ligne.
+
+PREMIERS RÉGLAGES
+-----------------
+- Réglages > Entreprise : nom, adresse, logo (en-tête des devis).
+- Catalogue : tes prix et tes fournisseurs (les prix de départ sont indicatifs).
+- Réglages > IA : colle ta clé Gemini gratuite (https://aistudio.google.com/apikey).
+  Sans clé, le « conseiller hors ligne » reste disponible.
+
+OÙ SONT MES DONNÉES ?
+---------------------
+Mac     : ~/Library/Application Support/Gabion Calepin Pro/donnees.json
+Windows : %APPDATA%\Gabion Calepin Pro\donnees.json
+Une copie par jour est gardée 30 jours dans le sous-dossier « sauvegardes ».
+Les photos sont rangées dans le sous-dossier « images ». L'export de sauvegarde les contient.
+NAS : Réglages > Sauvegarde et NAS > choisir le dossier partagé du NAS. Une copie y est
+faite chaque jour ; cochée, la synchro charge la version la plus récente (Mac <-> PC).
+Réglages > Exporter la sauvegarde : fichier .json à importer dans la page Claude
+ou sur un autre ordinateur.
+
+MISES À JOUR
+------------
+Le logiciel regarde au démarrage s'il existe une nouvelle version sur
+https://github.com/didail84/gabion-calepin-pro (compatible Relais).
+Pour mettre à jour : relance le script d'installation de la nouvelle version.
+Tes données sont conservées (la 2.0 reprend tes chantiers de la 1.0).
+
+IMPORTANT
+---------
+La vérification de stabilité est un pré-dimensionnement. Un ouvrage de soutènement
+doit être validé par un bureau d'études géotechniques (mission G2, NF P94-500).

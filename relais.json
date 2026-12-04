@@ -1,0 +1,10 @@
+{
+  "id": "gabion-calepin-pro",
+  "nom": "Gabion Calepin Pro",
+  "version": "2.3.1",
+  "depot": "didail84/gabion-calepin-pro",
+  "description": "Calepinage, quantitatif, stabilité et chiffrage des gabions",
+  "installation": { "mac": "Installer_Mac.command", "windows": "Installer_Windows.bat" },
+  "donnees": { "mac": "~/Library/Application Support/Gabion Calepin Pro", "windows": "%APPDATA%/Gabion Calepin Pro" },
+  "application": { "mac": "/Applications/Gabion Calepin Pro.app", "windows": "%LOCALAPPDATA%/GabionCalepinPro/Gabion Calepin Pro.exe" }
+}

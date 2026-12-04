@@ -1,0 +1,27 @@
+{
+  "name": "gabion-calepin-pro",
+  "productName": "Gabion Calepin Pro",
+  "version": "2.3.1",
+  "description": "Calepinage, quantitatif, stabilité et chiffrage des ouvrages en gabions (souples, électrosoudés, matelas Reno)",
+  "main": "main.js",
+  "author": "Didier Beltran",
+  "license": "UNLICENSED",
+  "repository": "github:didail84/gabion-calepin-pro",
+  "scripts": {
+    "start": "electron .",
+    "mac": "electron-builder --mac dir",
+    "win": "electron-builder --win dir"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "fr.didail84.gabioncalepinpro",
+    "productName": "Gabion Calepin Pro",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "app/**/*", "build/icon.png", "package.json"],
+    "mac": { "category": "public.app-category.productivity", "icon": "build/icon.png", "identity": null, "target": ["dir"] },
+    "win": { "icon": "build/icon.png", "target": ["dir"] }
+  }
+}
