@@ -67,6 +67,8 @@ function undo() { const s = undoStack.pop(); if (!s) return toast('Rien à annul
 
 const CH = () => S.chantiers.find(c => c.id === S.cur.ch) || S.chantiers[0];
 const OU = () => { const c = CH(); return c && (c.ouvrages.find(o => o.id === S.cur.ou) || null); };
+/* Socle 3.0 : le Carrefour lit l'ouvrage ouvert pour l'envoyer vers Roseau Gestion */
+window.GabionCalepin = { chantier: () => CH(), ouvrage: () => OU(), calcul: (o) => calc(o) };
 
 /* ---------------------------------------------------------------- CALCULS (cache) */
 let cacheK = '', cacheV = null;

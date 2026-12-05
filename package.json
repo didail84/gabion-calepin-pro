@@ -1,7 +1,7 @@
 {
   "name": "gabion-calepin-pro",
   "productName": "Gabion Calepin Pro",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "description": "Calepinage, quantitatif, stabilité et chiffrage des ouvrages en gabions (souples, électrosoudés, matelas Reno)",
   "main": "main.js",
   "author": "Didier Beltran",
