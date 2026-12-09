@@ -1,0 +1,28 @@
+{
+  "logiciel": "Gabion Calepin Pro",
+  "bancs": [
+    "node tests/banc-calculs.js"
+  ],
+  "mutation": {
+    "fichiers": [
+      "app/engine.js"
+    ],
+    "fonctions": {
+      "app/engine.js": [
+        "decompose",
+        "decomposeLargeur",
+        "totalLength",
+        "buildRows",
+        "calepiner",
+        "quantites",
+        "poussee",
+        "stabilite",
+        "chiffrage"
+      ]
+    },
+    "commande": "node tests/banc-calculs.js",
+    "mutants": 30,
+    "seuil": 0.1,
+    "objectif": 0.7
+  }
+}

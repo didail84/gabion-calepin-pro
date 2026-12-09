@@ -109,6 +109,20 @@ const Nq = Math.exp(Math.PI * Math.tan(30 * RAD)) * Math.tan((45 + 15) * RAD) **
 cas('C6', 'Facteur de portance Nq (φ 30°) = 18,40', +Nq.toFixed(2), 18.40, 0.01);
 cas('C7', 'Facteur Nγ = 2 (Nq − 1) tan φ = 20,09', +(2 * (Nq - 1) * Math.tan(30 * RAD)).toFixed(2), 20.09, 0.01);
 
+/* Cas ajoutés par la série commune (test du test du 09/12/2026) : la cohésion du sol de fondation, la largeur
+   comprimée B' et la portance n'étaient pas vérifiées par des valeurs (c = 0 partout).
+   Même mur, sol de fondation c' = 5 kPa : B' = B − 2e = 1,5 − 2 × 0,15 = 1,20 m ;
+   glissement = (N tan φ + c B') / T = (50,45 × 0,5774 + 5 × 1,20) / 12 = (29,13 + 6,00) / 12 = 2,93. */
+const stC = murType({cF: 5});
+cas('C8', 'Glissement avec cohésion 5 kPa : (N tan φ + c B′) / T = 2,93', stC.verifs.find((x) => x.nom === 'Glissement sur la base').val, 2.93, 0.011);
+/* Portance (Meyerhof, EC7 annexe D) du mur sans cohésion, sans encastrement, sol de fondation γF = 19 kN/m³ (valeur par défaut) :
+   e = 0,75 − (38,19 − 8,0) / 50,45 = 0,1516 m → B′ = 1,5 − 2 × 0,1516 = 1,1968 m ; q réf = 50,45 / 1,1968 = 42,15 kPa ;
+   inclinaison : 1 − T/N = 1 − 12 / 50,45 = 0,7621 → iγ = 0,7621³ = 0,4427 ;
+   q ult = ½ γF B′ Nγ iγ = 0,5 × 19 × 1,1968 × 20,09 × 0,4427 = 101,1 kPa → coefficient 101,1 / 42,15 = 2,40 */
+cas('C9', 'Portance : q ult / q réf = 2,40 (Meyerhof, B′ = 1,20 m, γF 19)', v('Portance (poinçonnement)').val, 2.40, 0.011);
+/* Contrainte maximale sous la base (e = 0,1516 ≤ B/6 = 0,25) : σ = N/B (1 + 6e/B) = 50,45 / 1,5 × (1 + 0,6064) = 54,0 kPa */
+cas('C10', 'Contrainte maximale sous la base σ = N/B (1 + 6e/B) = 54,0 kPa', +((v('Excentricité (base comprimée)').detail.match(/σ max = ([\d,]+)/) || [0, '0'])[1].replace(',', '.')), 54.0, 0.06);
+
 console.log('\nD. Cohérence (sens de variation)');
 const st10 = murType({q: 10});
 vrai('D1', 'Une surcharge diminue le coefficient au glissement', st10.verifs[0].val < st.verifs[0].val);
