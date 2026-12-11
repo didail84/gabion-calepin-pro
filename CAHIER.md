@@ -21,3 +21,6 @@ Suite **Chantier**. Dépôt : `didail84/gabion-calepin-pro`.
 - 2026-12-04 — **2.4.0** : socle 2.0 (barre d’état, base commune, assistant, profils, verrouillage, Réglages communs, plantages ; Gabion garde sa palette Ctrl+K, son Ctrl+Z, ses sauvegardes et son thème), banc d’essai `npm test`, installateurs fabriqués par GitHub (electron-builder).
 
 - 2026-12-04 : première mise en ligne du code sur GitHub.
+
+## Propriété (2026-12-11)
+- Mention « © DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite. » en bas de la fenêtre (barre d'état) et dans « À propos » — socle 3.2.0 pour les logiciels JavaScript, étiquette permanente de la barre d'état pour les logiciels Python. Licence : tous droits réservés (fichier `LICENSE`, `"license": "UNLICENSED"`), validé par Didier le 11/12/2026.
