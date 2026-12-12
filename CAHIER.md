@@ -15,6 +15,8 @@ Suite **Chantier**. Dépôt : `didail84/gabion-calepin-pro`.
 
 ## Historique
 
+- 2026-12-12 — **2.6.0** : socle 3.3.0 « Partager » (envoyer par WhatsApp ou mail avec PDF de l’écran, contacts communs, impression avec en-tête et mention ©, numérisation scanner / caméra / photo en PDF, documents et photos par dossier).
+
 - 2026-12-05 — **2.5.0** : socle 3.0.0 « Le Carrefour » (réglages communs, registre et lancement des logiciels, Ctrl+Maj+K, rangement de la fenêtre, panneaux redimensionnables, dispositions, mode chantier, presse-papiers chantier, envois entre logiciels, Quoi de neuf, Prochainement, Mon idée, astuces, santé).
 
 - 2026-12-04 — **2.4.1** : banc d'essai des calculs `tests/banc-calculs.js` (52 cas : poussée Rankine/Coulomb à la main, double calcul des volumes, pierre et chiffrage, mur type vérifié à la main, sens de variation) ; correction : le total d'une ligne de chiffrage est maintenant la quantité affichée × le prix affiché (écart de quelques centimes sur la grave d'assise).
